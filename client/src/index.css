@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@theme { --font-sans: "Bricolage Grotesque", system-ui, sans-serif; --color-ink: #1b1f4b; --color-paper: #eef0f7; --color-marigold: #f2a900; }
+body { @apply bg-paper text-ink font-sans; }
+input, select { @apply w-full min-w-0 rounded-md border border-ink/25 bg-white px-3 py-2; }
+button { @apply rounded-md bg-ink px-4 py-2 font-semibold text-white cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed; }
+:focus-visible { outline: 3px solid var(--color-marigold); outline-offset: 2px; }
