@@ -1,0 +1,97 @@
+
+> test
+> JWT_SECRET=test tsx --test --experimental-test-coverage tests/*.test.ts
+
+TAP version 13
+# (node:810) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: booking stores the total at the current price and reduces seats
+ok 1 - booking stores the total at the current price and reduces seats
+  ---
+  duration_ms: 256.08743
+  type: 'test'
+  ...
+# Subtest: invalid ticket counts are rejected and seats do not change
+ok 2 - invalid ticket counts are rejected and seats do not change
+  ---
+  duration_ms: 170.0484
+  type: 'test'
+  ...
+# Subtest: started events cannot be booked or cancelled
+ok 3 - started events cannot be booked or cancelled
+  ---
+  duration_ms: 145.601913
+  type: 'test'
+  ...
+# Subtest: only the owner cancels, only once, and seats return
+ok 4 - only the owner cancels, only once, and seats return
+  ---
+  duration_ms: 210.039172
+  type: 'test'
+  ...
+# Subtest: only admins add seats, in positive whole numbers
+ok 5 - only admins add seats, in positive whole numbers
+  ---
+  duration_ms: 141.522064
+  type: 'test'
+  ...
+# (node:828) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: register rejects duplicates and weak input; login rejects bad password
+ok 6 - register rejects duplicates and weak input; login rejects bad password
+  ---
+  duration_ms: 300.156616
+  type: 'test'
+  ...
+# Subtest: events need a token, and writes need an admin
+ok 7 - events need a token, and writes need an admin
+  ---
+  duration_ms: 138.294337
+  type: 'test'
+  ...
+# Subtest: admin creates, updates and deletes; codes stay unique
+ok 8 - admin creates, updates and deletes; codes stay unique
+  ---
+  duration_ms: 170.399037
+  type: 'test'
+  ...
+# Subtest: invalid events are rejected
+ok 9 - invalid events are rejected
+  ---
+  duration_ms: 172.152656
+  type: 'test'
+  ...
+# Subtest: lists upcoming events and searches them
+ok 10 - lists upcoming events and searches them
+  ---
+  duration_ms: 155.890696
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2798.812438
+# start of coverage report
+# ------------------------------------------------------------------
+# file              | line % | branch % | funcs % | uncovered lines
+# ------------------------------------------------------------------
+# src               |        |          |         | 
+#  app.ts           |  95.83 |    50.00 |   66.67 | 15
+#  auth.ts          | 100.00 |    88.00 |  100.00 | 
+#  bookings.ts      | 100.00 |    95.65 |  100.00 | 
+#  db.ts            |  95.45 |   100.00 |  100.00 | 22
+#  errors.ts        |  80.00 |   100.00 |  100.00 | 1
+#  events.ts        | 100.00 |    90.91 |  100.00 | 
+# tests             |        |          |         | 
+#  bookings.test.ts | 100.00 |   100.00 |  100.00 | 
+#  events.test.ts   | 100.00 |   100.00 |  100.00 | 
+#  helpers.ts       | 100.00 |   100.00 |  100.00 | 
+# ------------------------------------------------------------------
+# all files         |  99.25 |    92.03 |   98.57 | 
+# ------------------------------------------------------------------
+# end of coverage report
