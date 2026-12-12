@@ -28,7 +28,7 @@ export default function App() {
           <button key={id} aria-current={page === id} onClick={() => { setPage(id); setNotice(''); }}
             className={page === id ? '!bg-marigold !text-ink' : ''}>{label}</button>
         ))}
-        <button onClick={() => { localStorage.clear(); setRole(null); }}>Log out</button>
+        <button onClick={() => { localStorage.clear(); setRole(null); setPage('events'); setNotice(''); }}>Log out</button>
       </header>
       <main className="mx-auto max-w-3xl space-y-4 p-4">
         <p role="status" className="min-h-6 font-semibold">{notice}</p>
