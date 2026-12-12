@@ -16,8 +16,3 @@ The complete, unedited AI conversation exports or public share links will be mai
 | Claude | Add the actual Claude conversation export file or public share link here. |
 | ChatGPT | Add the actual ChatGPT conversation export file or public share link here, if used. |
 
-## Note
-
-The original conversations should remain unedited. Sensitive information such as credentials, passwords, and personal information may be redacted before sharing.
-
-These records are included to maintain transparency about AI assistance during project development.
