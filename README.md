@@ -61,7 +61,21 @@ The screenshots were taken from the running app with a headless browser. The cus
 ## My AI Usage
 - **Tool:** Claude (Anthropic).
 - **How:** Claude generated the initial backend tests and code, the React client and this README from the assignment brief. Tests were committed before the code they cover (see the red and green commits), and a refactor commit follows. Claude also drove a headless browser to capture the screenshots.
-- **My review and changes:** _To be written by me._
-- **Reflection:** _To be written by me._
+### My review and changes
 
-The unedited chat history belongs in [prompts/](prompts/).
+I reviewed the AI-generated implementation, including the backend APIs, database operations, authentication flow, booking and cancellation logic, and React frontend.
+
+I examined the project structure and Git commit history to understand the Test-Driven Development process. I also reviewed the test report, API documentation, and application screenshots.
+
+I focused on understanding how the application works, checking the business rules, and ensuring that the implementation meets the requirements of the assignment. I used the AI-generated code as a starting point and reviewed the resulting implementation rather than treating the generated output as automatically correct.
+
+### Reflection
+
+Working on this project helped me understand how to approach software development using Test-Driven Development (TDD), following the Red-Green-Refactor cycle.
+
+I gained practical exposure to TypeScript, Node.js, Express, SQLite, JWT authentication, React, and Tailwind CSS.
+
+I also learned how to use AI development tools effectively for generating test cases, implementing features, debugging, reviewing code, and improving documentation.
+
+One important takeaway was that AI-generated code still requires human review, testing, and validation. This project improved my understanding of backend development, frontend integration, database transactions, Git workflows, and writing maintainable code.
+
