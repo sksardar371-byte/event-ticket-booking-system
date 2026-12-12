@@ -1,23 +1,11 @@
 import { Router } from 'express';
-import type { Db } from './db.ts';
+import { transaction, type Db } from './db.ts';
 import { HttpError } from './errors.ts';
 import { requireAdmin } from './auth.ts';
-import { findEvent, positiveInt } from './events.ts';
+import { findEvent } from './events.ts';
+import { positiveInt } from './validation.ts';
 
 const present = ({ totalCents, ...booking }: any) => ({ ...booking, total: totalCents / 100 });
-
-/** Runs work atomically so seat counts and bookings never disagree. */
-function transaction<T>(db: Db, work: () => T): T {
-  db.exec('BEGIN IMMEDIATE');
-  try {
-    const result = work();
-    db.exec('COMMIT');
-    return result;
-  } catch (error) {
-    db.exec('ROLLBACK');
-    throw error;
-  }
-}
 
 /** Routes under /events/:id that change seat counts. */
 export function seatRouter(db: Db, now: () => Date) {

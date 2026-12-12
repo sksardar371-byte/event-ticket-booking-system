@@ -2,15 +2,7 @@ import { Router } from 'express';
 import type { Db } from './db.ts';
 import { HttpError } from './errors.ts';
 import { requireAdmin } from './auth.ts';
-
-const CATEGORIES = ['concert', 'conference', 'sports', 'theatre'];
-
-export const positiveInt = (value: unknown, label: string, min = 1): number => {
-  if (!Number.isSafeInteger(value) || (value as number) < min) {
-    throw new HttpError(400, `${label} must be a whole number of at least ${min}`);
-  }
-  return value as number;
-};
+import { toColumns } from './validation.ts';
 
 export function findEvent(db: Db, id: unknown) {
   const event = db.prepare('SELECT * FROM events WHERE id = ?').get(Number(id)) as any;
@@ -19,22 +11,6 @@ export function findEvent(db: Db, id: unknown) {
 }
 
 const present = ({ priceCents, ...event }: any) => ({ ...event, price: priceCents / 100 });
-
-/** Validates a complete event and converts it to column values. */
-function toColumns(input: any) {
-  const text = (key: string) => {
-    const value = input[key];
-    if (typeof value !== 'string' || !value.trim()) throw new HttpError(400, `${key} is required`);
-    return value.trim();
-  };
-  const category = text('category');
-  if (!CATEGORIES.includes(category)) throw new HttpError(400, `category must be one of ${CATEGORIES}`);
-  const date = new Date(text('startsAt'));
-  if (Number.isNaN(date.getTime())) throw new HttpError(400, 'startsAt must be a valid date and time');
-  if (!Number.isFinite(input.price) || input.price < 0) throw new HttpError(400, 'price must be 0 or more');
-  return [text('code').toUpperCase(), text('name'), text('venue'), category, date.toISOString(),
-    Math.round(input.price * 100), positiveInt(input.seats, 'seats', 0)];
-}
 
 export function eventRouter(db: Db, now: () => Date) {
   const save = (input: any, id?: number) => {

@@ -20,3 +20,17 @@ export function openDb(file: string) {
   return db;
 }
 export type Db = ReturnType<typeof openDb>;
+
+/** Runs work atomically so seat counts and bookings never disagree. */
+export function transaction<T>(db: Db, work: () => T): T {
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const result = work();
+    db.exec('COMMIT');
+    return result;
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+}
+
